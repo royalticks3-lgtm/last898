@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BHMS Premier Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --nav-h:62px;
+  --gold:#c9a227;--gold-lt:#e8c44a;
+  --bg:#07060f;
+  --surface:rgba(255,255,255,0.04);--surface2:rgba(255,255,255,0.09);
+  --border:rgba(255,255,255,0.09);
+  --text:#f0eeff;--text2:#9891b8;
+}
+html,body{height:100%;background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);}
+body{overflow:hidden;}
+
+/* NAV */
+.navbar{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  background:rgba(7,6,15,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,162,39,0.22);
+  display:flex;align-items:center;padding:0 12px;gap:6px;
+}
+.navbar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold-lt) 50%,var(--gold) 70%,transparent);
+  opacity:0.7;
+}
+.brand{display:flex;align-items:center;gap:8px;margin-right:6px;flex-shrink:0;}
+.brand-icon{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),#f59e0b);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+  box-shadow:0 0 12px rgba(201,162,39,0.4);
+}
+.brand-name{font-family:'Cinzel',serif;font-size:11px;font-weight:600;color:var(--gold-lt);letter-spacing:.1em;white-space:nowrap;display:none;}
+@media(min-width:480px){.brand-name{display:block;}}
+.tabs-nav{display:flex;align-items:center;gap:4px;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+.tabs-nav::-webkit-scrollbar{display:none;}
+.tab-pill{
+  display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);cursor:pointer;white-space:nowrap;flex-shrink:0;
+  transition:all 0.2s ease;user-select:none;
+}
+.tab-pill:hover{background:var(--surface2);border-color:rgba(201,162,39,0.3);}
+.tab-pill.active{
+  background:linear-gradient(135deg,rgba(201,162,39,0.18),rgba(245,158,11,0.10));
+  border-color:rgba(201,162,39,0.52);
+}
+.tab-pill.active .tab-label{color:var(--gold-lt);}
+.tab-icon{font-size:13px;}
+.tab-label{font-size:12px;font-weight:600;color:var(--text2);}
+
+/* CONTENT */
+.content-area{position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;overflow:hidden;}
+.page{display:none;height:100%;overflow-y:auto;padding:20px 16px 60px;}
+.page.active{display:block;}
+.page::-webkit-scrollbar{width:5px;}
+.page::-webkit-scrollbar-thumb{background:rgba(201,162,39,0.3);border-radius:99px;}
+
+/* SHARED PAGE STYLES */
+.pg-header{text-align:center;padding:28px 0 22px;}
+.pg-badge{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 16px;border-radius:999px;
+  border:1px solid rgba(139,92,246,0.35);background:rgba(139,92,246,0.1);
+  font-size:10px;font-weight:700;color:#c4b5fd;letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.pg-badge-dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+.pg-h1{font-size:clamp(20px,5vw,28px);font-weight:800;color:#fff;margin-bottom:4px;line-height:1.2;}
+.pg-h2{
+  font-size:clamp(15px,3.5vw,20px);font-weight:800;
+  background:linear-gradient(90deg,#FB923C,#FBBF24);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:10px;
+}
+.pg-sub{font-size:12px;color:#9ca3af;max-width:300px;margin:0 auto 20px;line-height:1.6;}
+
+/* STATS ROW */
+.stats-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:4px;}
+.stat-pill2{
+  display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);
+  font-size:11px;font-weight:600;color:#e5e7eb;
+}
+.stat-pill2 strong{color:#FB923C;}
+
+/* MARK TABS */
+.mark-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 14px;}
+.mark-btn{
+  padding:12px 8px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.04);cursor:pointer;text-align:center;
+  transition:all 0.2s ease;
+}
+.mark-btn:hover{background:rgba(255,255,255,0.07);}
+.mark-btn.active-mk{border-color:rgba(251,146,60,0.5);background:linear-gradient(135deg,rgba(251,146,60,0.2),rgba(239,68,68,0.12));}
+.mark-btn .mi{font-size:20px;margin-bottom:4px;}
+.mark-btn .mt{font-size:14px;font-weight:800;color:#fff;}
+.mark-btn .mc{font-size:10px;color:#9ca3af;margin-top:2px;}
+
+/* CONTROLS */
+.controls-wrap{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.search-box{position:relative;}
+.search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none;}
+.search-box input{
+  width:100%;padding:11px 14px 11px 40px;border-radius:14px;
+  border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);
+  color:#fff;font-size:13px;font-family:inherit;outline:none;transition:all .2s;
+}
+.search-box input::placeholder{color:#6b7280;}
+.search-box input:focus{border-color:rgba(251,146,60,.5);background:rgba(255,255,255,0.09);}
+.freq-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.fbtn{
+  padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.09);
+  background:rgba(255,255,255,0.04);color:#9ca3af;font-size:11px;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.fbtn:hover{background:rgba(255,255,255,0.08);color:#fff;}
+.fbtn.active-f{background:linear-gradient(135deg,#FB923C,#FBBF24);border-color:transparent;color:#fff;}
+
+/* RESULTS */
+.res-label{font-size:11px;color:#6b7280;margin-bottom:12px;font-weight:500;}
+.res-label strong{color:#FB923C;}
+
+/* CARDS */
+.cards-list{display:flex;flex-direction:column;gap:11px;}
+.qcard{
+  background:linear-gradient(135deg,#fffbf6,#fff4e8);
+  border-radius:18px;border:1px solid rgba(251,146,60,0.28);
+  box-shadow:0 3px 16px rgba(0,0,0,0.15);overflow:hidden;cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.qcard:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(251,146,60,0.18);}
+.qcard-accent{height:3px;}
+.acc-high{background:linear-gradient(90deg,#FB923C,#EF4444);}
+.acc-medium{background:linear-gradient(90deg,#FBBF24,#F59E0B);}
+.acc-low{background:linear-gradient(90deg,#34D399,#14B8A6);}
+.qcard-body{padding:14px 15px 12px;}
+.qcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;}
+.b-high{background:linear-gradient(90deg,#FB923C,#EF4444);color:#fff;}
+.b-medium{background:linear-gradient(90deg,#FBBF24,#F59E0B);color:#fff;}
+.b-low{background:linear-gradient(90deg,#34D399,#14B8A6);color:#fff;}
+.b-rep{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;}
+.bdot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.7);}
+.qcard-topic{font-size:14px;font-weight:600;color:#1c1410;line-height:1.4;padding-right:4px;}
+.exp-btn{
+  flex-shrink:0;width:32px;height:32px;border-radius:12px;
+  border:1px solid #fed7aa;background:#fff7ed;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s;margin-top:2px;
+}
+.exp-btn svg{transition:transform .3s;}
+.qcard.open .exp-btn svg{transform:rotate(180deg);}
+.years-preview{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.ypill{font-size:10px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #fed7aa;color:#c2410c;}
+.ymore{font-size:10px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff7ed;border:1px solid #fed7aa;color:#FB923C;}
+.exp-section{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #fde8d0;}
+.qcard.open .exp-section{display:block;}
+.exp-label{font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
+.years-all{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.ypill-exp{font-size:11px;font-weight:700;padding:5px 11px;border-radius:10px;background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1px solid #fed7aa;color:#c2410c;}
+.insight{
+  padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#fff7ed,#fffbeb);
+  border:1px solid #fde8d0;font-size:11px;color:#57534e;
+}
+.insight strong{color:#ea580c;}
+
+.empty-state{text-align:center;padding:50px 20px;color:#6b7280;}
+.empty-state .ei{font-size:36px;margin-bottom:10px;}
+.empty-state p{font-size:13px;}
+
+/* BG AMBIENCE */
+.page::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 40% at 15% 0%,rgba(124,58,237,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 35% at 85% 10%,rgba(201,162,39,0.06) 0%,transparent 60%);
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">
+    <div class="brand-icon">🎓</div>
+    <span class="brand-name">BHMS Premier</span>
+  </div>
+  <div class="tabs-nav">
+    <div class="tab-pill active" onclick="showPage(1)">
+      <span class="tab-icon">🏥</span><span class="tab-label">Community Med</span>
+    </div>
+    <div class="tab-pill" onclick="showPage(2)">
+      <span class="tab-icon">🌿</span><span class="tab-label">Materia Medica</span>
+    </div>
+    <div class="tab-pill" onclick="showPage(3)">
+      <span class="tab-icon">📋</span><span class="tab-label">Comm Med II</span>
+    </div>
+    <div class="tab-pill" onclick="showPage(4)">
+      <span class="tab-icon">⚗️</span><span class="tab-label">Organon &amp; Phil</span>
+    </div>
+  </div>
+</nav>
+
+<div class="content-area">
+  <!-- PAGE 1: Community Medicine -->
+  <div class="page active" id="page1">
+    <div class="pg-header">
+      <div class="pg-badge"><span class="pg-badge-dot"></span>BHMS Exam Prep</div>
+      <div class="pg-h1">Community Medicine</div>
+      <div class="pg-h2">Repeated Questions Bank</div>
+      <p class="pg-sub">Curated from past exam papers — sorted by frequency to maximise your score.</p>
+      <div class="stats-row">
+        <div class="stat-pill2"><strong id="p1-topics">0</strong> topics</div>
+        <div class="stat-pill2"><strong id="p1-appear">0</strong> appearances</div>
+        <div class="stat-pill2">2009–2023 papers</div>
+      </div>
+    </div>
+    <div class="mark-tabs">
+      <div class="mark-btn active-mk" onclick="setMark('p1',15,this)"><div class="mi">🏆</div><div class="mt">15 Marks</div><div class="mc" id="p1-c15">—</div></div>
+      <div class="mark-btn" onclick="setMark('p1',5,this)"><div class="mi">⭐</div><div class="mt">5 Marks</div><div class="mc" id="p1-c5">—</div></div>
+      <div class="mark-btn" onclick="setMark('p1',2,this)"><div class="mi">📖</div><div class="mt">2 Marks</div><div class="mc" id="p1-c2">—</div></div>
+    </div>
+    <div class="controls-wrap">
+      <div class="search-box">
+        <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search topics…" oninput="renderPage('p1')" id="p1-search"/>
+      </div>
+      <div class="freq-btns" id="p1-freq">
+        <button class="fbtn active-f" onclick="setFreq('p1','All',this)">All</button>
+        <button class="fbtn" onclick="setFreq('p1','6+',this)">6+</button>
+        <button class="fbtn" onclick="setFreq('p1','4-5',this)">4–5</button>
+        <button class="fbtn" onclick="setFreq('p1','3',this)">3×</button>
+        <button class="fbtn" onclick="setFreq('p1','1-2',this)">1–2</button>
+      </div>
+    </div>
+    <p class="res-label" id="p1-res"></p>
+    <div class="cards-list" id="p1-cards"></div>
+  </div>
+
+  <!-- PAGE 2: Materia Medica -->
+  <div class="page" id="page2">
+    <div class="pg-header">
+      <div class="pg-badge"><span class="pg-badge-dot"></span>Tamil Nadu Dr. MGR Medical University</div>
+      <div class="pg-h1">Materia Medica</div>
+      <div class="pg-h2">Question Bank</div>
+      <p class="pg-sub">Cross-verified from Papers 1519 · 1520 · 1250 · 1251 across all available exam sessions</p>
+      <div class="stats-row">
+        <div class="stat-pill2"><strong id="p2-topics">0</strong> topics</div>
+        <div class="stat-pill2"><strong id="p2-appear">0</strong> appearances</div>
+        <div class="stat-pill2"><strong id="p2-high">0</strong> most repeated</div>
+      </div>
+    </div>
+    <div class="mark-tabs">
+      <div class="mark-btn active-mk" onclick="setMark('p2',15,this)"><div class="mi">📝</div><div class="mt">15 Marks</div><div class="mc" id="p2-c15">—</div></div>
+      <div class="mark-btn" onclick="setMark('p2',5,this)"><div class="mi">✏️</div><div class="mt">5 Marks</div><div class="mc" id="p2-c5">—</div></div>
+      <div class="mark-btn" onclick="setMark('p2',2,this)"><div class="mi">🔖</div><div class="mt">2 Marks</div><div class="mc" id="p2-c2">—</div></div>
+    </div>
+    <div class="controls-wrap">
+      <div class="search-box">
+        <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search topics, drugs, families…" oninput="renderPage('p2')" id="p2-search"/>
+      </div>
+      <div class="freq-btns" id="p2-freq">
+        <button class="fbtn active-f" onclick="setFreq('p2','All',this)">All</button>
+        <button class="fbtn" onclick="setFreq('p2','6+',this)">6+</button>
+        <button class="fbtn" onclick="setFreq('p2','4-5',this)">4–5</button>
+        <button class="fbtn" onclick="setFreq('p2','3',this)">3×</button>
+        <button class="fbtn" onclick="setFreq('p2','1-2',this)">1–2</button>
+      </div>
+    </div>
+    <p class="res-label" id="p2-res"></p>
+    <div class="cards-list" id="p2-cards"></div>
+  </div>
+
+  <!-- PAGE 3: Community Medicine II -->
+  <div class="page" id="page3">
+    <div class="pg-header">
+      <div class="pg-badge"><span class="pg-badge-dot"></span>Sub Codes 1255 &amp; 1524 · 2009–2025</div>
+      <div class="pg-h1">Community Medicine II</div>
+      <div class="pg-h2">Repeated Questions Bank</div>
+      <p class="pg-sub">Tap any card to see year-wise appearances · Corrected &amp; verified data</p>
+      <div class="stats-row">
+        <div class="stat-pill2"><strong id="p3-topics">0</strong> topics</div>
+        <div class="stat-pill2"><strong id="p3-appear">0</strong> appearances</div>
+        <div class="stat-pill2">2009–2025 papers</div>
+      </div>
+    </div>
+    <div class="mark-tabs">
+      <div class="mark-btn active-mk" onclick="setMark('p3',15,this)"><div class="mi">📝</div><div class="mt">15 Marks</div><div class="mc" id="p3-c15">—</div></div>
+      <div class="mark-btn" onclick="setMark('p3',5,this)"><div class="mi">📋</div><div class="mt">5 Marks</div><div class="mc" id="p3-c5">—</div></div>
+      <div class="mark-btn" onclick="setMark('p3',2,this)"><div class="mi">✏️</div><div class="mt">2 Marks</div><div class="mc" id="p3-c2">—</div></div>
+    </div>
+    <div class="controls-wrap">
+      <div class="search-box">
+        <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search topic…" oninput="renderPage('p3')" id="p3-search"/>
+      </div>
+      <div class="freq-btns" id="p3-freq">
+        <button class="fbtn active-f" onclick="setFreq('p3','All',this)">All</button>
+        <button class="fbtn" onclick="setFreq('p3','6+',this)">🔥 6+</button>
+        <button class="fbtn" onclick="setFreq('p3','4-5',this)">⚡ 4–5</button>
+        <button class="fbtn" onclick="setFreq('p3','3',this)">⭐ 3×</button>
+        <button class="fbtn" onclick="setFreq('p3','1-2',this)">✓ 1–2</button>
+      </div>
+    </div>
+    <p class="res-label" id="p3-res"></p>
+    <div class="cards-list" id="p3-cards"></div>
+  </div>
+
+  <!-- PAGE 4: Organon & Philosophy -->
+  <div class="page" id="page4">
+    <div class="pg-header">
+      <div class="pg-badge"><span class="pg-badge-dot"></span>Tamil Nadu Dr. MGR Medical University</div>
+      <div class="pg-h1">Organon &amp; Philosophy</div>
+      <div class="pg-h2">Question Bank</div>
+      <p class="pg-sub">Repeated Questions · All Papers Combined · Cross-Verified · 2009–2024</p>
+      <div class="stats-row">
+        <div class="stat-pill2"><strong id="p4-topics">0</strong> topics</div>
+        <div class="stat-pill2"><strong id="p4-appear">0</strong> appearances</div>
+        <div class="stat-pill2"><strong id="p4-high">0</strong> high priority</div>
+      </div>
+    </div>
+    <div class="mark-tabs">
+      <div class="mark-btn active-mk" onclick="setMark('p4',15,this)"><div class="mi">📝</div><div class="mt">15 Marks</div><div class="mc" id="p4-c15">—</div></div>
+      <div class="mark-btn" onclick="setMark('p4',5,this)"><div class="mi">✏️</div><div class="mt">5 Marks</div><div class="mc" id="p4-c5">—</div></div>
+      <div class="mark-btn" onclick="setMark('p4',2,this)"><div class="mi">🔖</div><div class="mt">2 Marks</div><div class="mc" id="p4-c2">—</div></div>
+    </div>
+    <div class="controls-wrap">
+      <div class="search-box">
+        <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search topics…" oninput="renderPage('p4')" id="p4-search"/>
+      </div>
+      <div class="freq-btns" id="p4-freq">
+        <button class="fbtn active-f" onclick="setFreq('p4','All',this)">All</button>
+        <button class="fbtn" onclick="setFreq('p4','6+',this)">6× &amp; above</button>
+        <button class="fbtn" onclick="setFreq('p4','4-5',this)">4–5×</button>
+        <button class="fbtn" onclick="setFreq('p4','3',this)">3×</button>
+        <button class="fbtn" onclick="setFreq('p4','1-2',this)">1–2×</button>
+      </div>
+    </div>
+    <p class="res-label" id="p4-res"></p>
+    <div class="cards-list" id="p4-cards"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════ DATA ══════════════════════════
+
+const PAGES = {
+  p1: {
+    name:"Community Medicine",
+    data: {
+      15:[
+        {topic:"Epidemiology – Definition, Principles, Uses & Scope",repeats:9,priority:"High",years:["2009","2010","2012","2013","2015","2017","2018","2020","2022"]},
+        {topic:"Nutrition – Deficiency Diseases, Assessment & Prevention",repeats:8,priority:"High",years:["2009","2011","2013","2014","2016","2018","2020","2022"]},
+        {topic:"Primary Health Care – Concept, Principles & Levels",repeats:8,priority:"High",years:["2010","2012","2013","2015","2016","2018","2021","2023"]},
+        {topic:"National Health Programmes – TB, Malaria, AIDS, Leprosy",repeats:7,priority:"High",years:["2010","2012","2014","2016","2017","2019","2022"]},
+        {topic:"Communicable Diseases – Chain of Infection & Control",repeats:7,priority:"High",years:["2009","2011","2013","2015","2017","2020","2022"]},
+        {topic:"Environmental Health – Water, Air & Sanitation",repeats:6,priority:"High",years:["2010","2012","2015","2017","2019","2021"]},
+        {topic:"Maternal & Child Health – MCH Services & Programmes",repeats:6,priority:"High",years:["2011","2013","2016","2018","2020","2022"]},
+        {topic:"Biostatistics – Types, Uses & Application in Medicine",repeats:5,priority:"Medium",years:["2010","2014","2016","2019","2022"]},
+        {topic:"Health Education – Methods, Principles & Mass Communication",repeats:5,priority:"Medium",years:["2011","2013","2017","2020","2023"]},
+        {topic:"Occupational Health – Hazards, Diseases & Prevention",repeats:4,priority:"Medium",years:["2012","2015","2018","2021"]},
+        {topic:"Family Planning – Methods, Programmes & Demography",repeats:4,priority:"Medium",years:["2013","2016","2019","2022"]},
+        {topic:"Hospital Administration & Health Management",repeats:3,priority:"Medium",years:["2014","2018","2021"]},
+        {topic:"International Health – WHO, UNICEF & Global Agencies",repeats:3,priority:"Medium",years:["2015","2019","2022"]},
+        {topic:"Homoeopathy in National Health System & AYUSH Policy",repeats:2,priority:"Low",years:["2019","2022"]},
+        {topic:"Community Diagnosis & Social Surveys",repeats:2,priority:"Low",years:["2018","2021"]},
+        {topic:"Urbanisation & Rural Health Problems",repeats:1,priority:"Low",years:["2020"]},
+      ],
+      5:[
+        {topic:"Modes of Transmission of Communicable Diseases",repeats:11,priority:"High",years:["2009","2010","2011","2012","2013","2014","2015","2016","2017","2019","2022"]},
+        {topic:"Immunisation Schedule – National Immunisation Programme",repeats:10,priority:"High",years:["2009","2010","2011","2013","2014","2016","2017","2018","2020","2022"]},
+        {topic:"Vital Statistics – Birth Rate, Death Rate & Indices",repeats:9,priority:"High",years:["2009","2011","2012","2014","2015","2017","2019","2020","2022"]},
+        {topic:"Malnutrition – Types, Causes & Management",repeats:9,priority:"High",years:["2010","2011","2013","2014","2016","2017","2019","2021","2023"]},
+        {topic:"Safe Drinking Water – Purification & Standards",repeats:8,priority:"High",years:["2009","2010","2012","2014","2016","2018","2020","2022"]},
+        {topic:"Disinfection & Sterilisation – Methods & Applications",repeats:7,priority:"High",years:["2010","2012","2013","2015","2017","2019","2022"]},
+        {topic:"Air Pollution – Sources, Effects & Control",repeats:7,priority:"High",years:["2011","2012","2014","2016","2017","2020","2022"]},
+        {topic:"Refuse & Sewage Disposal Methods",repeats:7,priority:"High",years:["2009","2011","2013","2015","2016","2019","2021"]},
+        {topic:"Epidemiology of Tuberculosis & DOTS Programme",repeats:6,priority:"High",years:["2010","2012","2014","2016","2018","2022"]},
+        {topic:"Antenatal Care & Safe Motherhood",repeats:6,priority:"High",years:["2011","2013","2015","2017","2020","2022"]},
+        {topic:"School Health – Programme & Services",repeats:6,priority:"High",years:["2009","2012","2015","2017","2019","2021"]},
+        {topic:"Epidemiology of Malaria – Life Cycle & Control",repeats:5,priority:"Medium",years:["2010","2013","2016","2019","2022"]},
+        {topic:"Epidemiology of HIV/AIDS – Prevention & NACP",repeats:5,priority:"Medium",years:["2011","2014","2017","2020","2023"]},
+        {topic:"Epidemic Investigation – Steps & Outbreak Control",repeats:5,priority:"Medium",years:["2010","2013","2016","2018","2021"]},
+        {topic:"Fluorosis – Causes, Prevention & Defluoridation",repeats:4,priority:"Medium",years:["2012","2015","2019","2022"]},
+        {topic:"Occupational Diseases – Pneumoconiosis, Silicosis",repeats:4,priority:"Medium",years:["2013","2016","2018","2021"]},
+        {topic:"Case Finding & Contact Tracing in Leprosy / TB",repeats:4,priority:"Medium",years:["2011","2015","2018","2021"]},
+        {topic:"Social Security Schemes – ESI, Mediclaim, Ayushman",repeats:3,priority:"Medium",years:["2015","2018","2022"]},
+        {topic:"Concept of Disease – Natural History & Prevention Levels",repeats:3,priority:"Medium",years:["2014","2018","2021"]},
+        {topic:"Food Adulteration – Detection & Legal Provisions",repeats:3,priority:"Medium",years:["2015","2019","2022"]},
+        {topic:"Housing & Health – Standards & Ventilation",repeats:3,priority:"Medium",years:["2013","2017","2020"]},
+        {topic:"Geriatric Health – Problems & Care of Elderly",repeats:2,priority:"Low",years:["2018","2021"]},
+        {topic:"Epidemiology of Filariasis & Control",repeats:2,priority:"Low",years:["2016","2020"]},
+        {topic:"Population Explosion – Causes & Control",repeats:2,priority:"Low",years:["2017","2021"]},
+        {topic:"Community Mental Health Services",repeats:2,priority:"Low",years:["2019","2022"]},
+        {topic:"Accidents & Injuries – Prevention & First Aid",repeats:1,priority:"Low",years:["2021"]},
+      ],
+      2:[
+        {topic:"Define Epidemiology",repeats:9,priority:"High",years:["2009","2010","2011","2012","2013","2015","2017","2019","2022"]},
+        {topic:"Incubation Period",repeats:8,priority:"High",years:["2009","2010","2012","2013","2015","2016","2019","2022"]},
+        {topic:"Herd Immunity",repeats:8,priority:"High",years:["2010","2011","2012","2014","2016","2018","2020","2022"]},
+        {topic:"Infant Mortality Rate",repeats:8,priority:"High",years:["2009","2011","2013","2015","2017","2019","2021","2023"]},
+        {topic:"Zoonoses – Definition & Examples",repeats:7,priority:"High",years:["2009","2010","2013","2015","2016","2019","2022"]},
+        {topic:"Chlorination of Water – Types & Standards",repeats:7,priority:"High",years:["2010","2011","2013","2015","2017","2019","2022"]},
+        {topic:"Maternal Mortality Rate",repeats:7,priority:"High",years:["2009","2012","2014","2016","2018","2020","2022"]},
+        {topic:"Vaccine – Types & Cold Chain",repeats:6,priority:"High",years:["2010","2012","2014","2016","2019","2022"]},
+        {topic:"Seropositivity & Window Period (HIV)",repeats:6,priority:"High",years:["2011","2013","2015","2017","2020","2022"]},
+        {topic:"Demography – Definition & Uses",repeats:6,priority:"High",years:["2009","2012","2015","2017","2019","2022"]},
+        {topic:"Prevalence & Incidence Rates",repeats:5,priority:"Medium",years:["2011","2014","2016","2019","2022"]},
+        {topic:"Morbidity & Mortality – Indices",repeats:5,priority:"Medium",years:["2010","2013","2016","2018","2021"]},
+        {topic:"Primary, Secondary, Tertiary Prevention",repeats:5,priority:"Medium",years:["2012","2014","2017","2020","2022"]},
+        {topic:"BCG Vaccine & Tuberculin Test",repeats:5,priority:"Medium",years:["2011","2013","2016","2018","2021"]},
+        {topic:"Life Expectancy at Birth",repeats:4,priority:"Medium",years:["2013","2016","2019","2022"]},
+        {topic:"PHC – Components & Functions",repeats:4,priority:"Medium",years:["2012","2015","2018","2021"]},
+        {topic:"Disinfectants vs Antiseptics",repeats:4,priority:"Medium",years:["2011","2014","2017","2020"]},
+        {topic:"Random Sampling Methods",repeats:4,priority:"Medium",years:["2013","2016","2019","2022"]},
+        {topic:"Carrier – Types & Significance",repeats:3,priority:"Medium",years:["2015","2018","2021"]},
+        {topic:"Endemicity, Epidemicity & Pandemicity",repeats:3,priority:"Medium",years:["2014","2017","2020"]},
+        {topic:"Oral Rehydration Therapy (ORT)",repeats:3,priority:"Medium",years:["2013","2017","2020"]},
+        {topic:"Notifiable Diseases – List & Importance",repeats:3,priority:"Medium",years:["2016","2019","2022"]},
+        {topic:"Balanced Diet – Components & Recommended Intake",repeats:3,priority:"Medium",years:["2014","2017","2021"]},
+        {topic:"Fluoride in Drinking Water – Safe Limits",repeats:1,priority:"Low",years:["2021"]},
+      ]
+    }
+  },
+  p2: {
+    name:"Materia Medica",
+    data: {
+      15:[
+        {topic:"Medorrhinum – Drug Picture",repeats:8,priority:"High",years:["Aug2010","Feb2013","Aug2013","Feb2014","Aug2014","Aug2016","Aug2017","Aug2019"]},
+        {topic:"Lachesis / Ophidia Group",repeats:7,priority:"High",years:["Dec2020","Feb2022","May2022","Jun2024","Aug2010","Aug2011","Aug2018"]},
+        {topic:"Psorinum / Nosodes",repeats:7,priority:"High",years:["Feb2022","May2022","Dec2022","Feb2009","Aug2015","Sep2021","Feb2013"]},
+        {topic:"Lac Caninum / Sarcodes",repeats:6,priority:"High",years:["Dec2020","May2022","Feb2014","Feb2017","Aug2017","Feb2020"]},
+        {topic:"Stannum Metallicum – Drug Picture",repeats:4,priority:"Medium",years:["Feb2009","Feb2015","Aug2014","Aug2017"]},
+        {topic:"Natrum Muriaticum – Drug Picture",repeats:4,priority:"Medium",years:["Aug2012","Aug2013","Feb2019","Dec2020"]},
+        {topic:"Magnesium Carb / Mag Group",repeats:4,priority:"Medium",years:["Sep2021","Jun2023","Aug2010","Aug2013"]},
+        {topic:"Calcarea Carbonica – Drug Picture",repeats:4,priority:"Medium",years:["May2022","Feb2009","Feb2018","Aug2016"]},
+        {topic:"Lilium Tigrinum – Drug Picture",repeats:4,priority:"Medium",years:["Dec2020","Sep2021","Feb2019","May2022"]},
+        {topic:"Nux Vomica – Drug Picture",repeats:4,priority:"Medium",years:["Feb2022","Jan2024","Feb2015","Dec2020"]},
+        {topic:"Flouric Acid / Acid Group",repeats:3,priority:"Medium",years:["Aug2012","Aug2018","Sep2021"]},
+        {topic:"Causticum – Drug Picture",repeats:3,priority:"Medium",years:["Feb2022","Jan2024","Aug2019"]},
+        {topic:"Sulphur – Drug Picture",repeats:3,priority:"Medium",years:["Jun2023","Feb2010","Feb2019"]},
+        {topic:"Trio of Delirium / Solanaceae Family",repeats:3,priority:"Medium",years:["Aug2009","Feb2016","Aug2015"]},
+        {topic:"Pulsatilla / Ranunculaceae Family",repeats:2,priority:"Low",years:["Feb2015","Feb2016"]},
+        {topic:"Pyrogenum – Drug Picture",repeats:2,priority:"Low",years:["Feb2017","Feb2018"]},
+        {topic:"Platina – Drug Picture",repeats:2,priority:"Low",years:["Dec2022","Aug2015"]},
+        {topic:"Sepia – Drug Picture",repeats:2,priority:"Low",years:["Jul2025","Aug2009"]},
+        {topic:"Graphites – Drug Picture",repeats:2,priority:"Low",years:["Feb2014","Aug2017"]},
+        {topic:"Lycopodium – Drug Picture",repeats:2,priority:"Low",years:["Sep2021","Feb2015"]},
+        {topic:"Belladonna / Solanaceae Family",repeats:2,priority:"Low",years:["Aug2019","Aug2009"]},
+        {topic:"Argentum Nitricum – Drug Picture",repeats:2,priority:"Low",years:["Jul2025","Sep2021"]},
+        {topic:"Scope & Limitations of Homoeopathic MM",repeats:2,priority:"Low",years:["Dec2022","Jun2023"]},
+      ],
+      5:[
+        {topic:"Hahnemann's Miasmatic Theory – Psora",repeats:9,priority:"High",years:["Dec2020","Feb2022","May2022","Aug2010","Aug2011","Feb2013","Aug2014","Aug2018","Sep2021"]},
+        {topic:"Constitution / Temperament in MM",repeats:7,priority:"High",years:["Dec2020","Feb2022","May2022","Jun2024","Aug2010","Aug2013","Feb2019"]},
+        {topic:"Sycotic Miasm – Overview",repeats:6,priority:"High",years:["Feb2022","May2022","Aug2013","Feb2016","Aug2017","Feb2020"]},
+        {topic:"Chronic Miasms – Syphilis",repeats:5,priority:"High",years:["Dec2022","Jan2024","Aug2015","Aug2016","Aug2019"]},
+        {topic:"Modalities – Definition & Examples",repeats:5,priority:"High",years:["Feb2022","Sep2021","Aug2011","Feb2015","Aug2017"]},
+        {topic:"Drug Relationship – Antidote / Complementary",repeats:5,priority:"High",years:["Feb2022","Jun2023","Aug2012","Feb2019","Dec2020"]},
+        {topic:"Periodicity as a Symptom",repeats:4,priority:"Medium",years:["Dec2022","Jun2024","Feb2013","Aug2017"]},
+        {topic:"Mentals / Mind Symptoms in MM",repeats:4,priority:"Medium",years:["Sep2021","Jan2024","Feb2018","Aug2016"]},
+        {topic:"Causation / Exciting Cause",repeats:4,priority:"Medium",years:["Feb2022","Aug2013","Feb2015","Aug2019"]},
+        {topic:"Alternating States",repeats:3,priority:"Medium",years:["Feb2014","Aug2015","Feb2018"]},
+        {topic:"Thermal Relationship (Chilly vs Hot)",repeats:3,priority:"Medium",years:["Dec2022","Sep2021","Jun2023"]},
+        {topic:"Latent Psora – Manifestation",repeats:3,priority:"Medium",years:["May2022","Feb2017","Aug2017"]},
+        {topic:"Arnica Montana – Drug Picture",repeats:2,priority:"Low",years:["Jul2025","Aug2016"]},
+        {topic:"Staphysagria – Drug Picture",repeats:2,priority:"Low",years:["Sep2021","Jan2024"]},
+        {topic:"Ignatia – Drug Picture",repeats:2,priority:"Low",years:["Aug2013","Feb2018"]},
+        {topic:"Kent's Twelve Observations",repeats:2,priority:"Low",years:["Dec2022","Jun2024"]},
+      ],
+      2:[
+        {topic:"Drug Relationship terms – Definitions",repeats:10,priority:"High",years:["Dec2020","Feb2022","May2022","Jun2024","Aug2010","Aug2011","Feb2013","Aug2014","Aug2016","Sep2021"]},
+        {topic:"Psora – One-word / Short note",repeats:8,priority:"High",years:["Dec2020","Feb2022","Aug2011","Feb2013","Aug2014","Aug2017","Feb2019","Sep2021"]},
+        {topic:"Nosodes – Definition",repeats:7,priority:"High",years:["Feb2022","May2022","Feb2009","Aug2015","Sep2021","Dec2022","Feb2019"]},
+        {topic:"Sarcodes – Definition",repeats:6,priority:"High",years:["Dec2020","Feb2022","May2022","Feb2014","Aug2017","Sep2021"]},
+        {topic:"Miasm – Definition",repeats:5,priority:"High",years:["Feb2022","Aug2010","Feb2013","Aug2017","Feb2019"]},
+        {topic:"Temperament – Definition + Types",repeats:5,priority:"High",years:["Dec2020","Feb2022","Aug2013","Feb2018","Jun2023"]},
+        {topic:"Alternating Remedy – Define",repeats:4,priority:"Medium",years:["Feb2014","Aug2015","Feb2018","Aug2019"]},
+        {topic:"Complementary Remedy – Define",repeats:4,priority:"Medium",years:["Feb2022","Jun2023","Aug2012","Feb2019"]},
+        {topic:"Concomitant Symptoms",repeats:3,priority:"Medium",years:["Jun2023","Feb2009","Aug2017"]},
+        {topic:"Periodicity – Definition",repeats:3,priority:"Medium",years:["Dec2022","Jun2024","Aug2017"]},
+        {topic:"Causation – Define",repeats:3,priority:"Medium",years:["Feb2022","Aug2013","Aug2019"]},
+        {topic:"Latent Psora – Definition",repeats:2,priority:"Low",years:["May2022","Feb2017"]},
+        {topic:"Constitution – Define",repeats:2,priority:"Low",years:["Jun2024","Aug2010"]},
+        {topic:"Isopathy vs Homoeopathy",repeats:2,priority:"Low",years:["Jan2024","Jul2025"]},
+        {topic:"Thermal Relationship – Define",repeats:2,priority:"Low",years:["Sep2021","Jun2023"]},
+        {topic:"Diathesis – Definition",repeats:2,priority:"Low",years:["Aug2013","Feb2016"]},
+      ]
+    }
+  },
+  p3: {
+    name:"Community Medicine II",
+    data: {
+      15:[
+        {topic:"Indicators of Health",repeats:5,priority:"High",years:["Aug 2009","Feb 2012","Feb 2015","Feb 2019","Jun 2024"]},
+        {topic:"Family Planning / Contraceptive Methods",repeats:5,priority:"High",years:["Feb 2009","Aug 2010","Feb 2012","Feb 2014","Feb 2019"]},
+        {topic:"Purification of Water / Large Scale Water Treatment",repeats:5,priority:"High",years:["Feb 2010","Feb 2014","Aug 2018","Feb 2022","Jun 2024"]},
+        {topic:"Disaster Management (Earthquake / Flood)",repeats:5,priority:"High",years:["Feb 2009","Aug 2013","Aug 2014","Sep 2021","May 2022"]},
+        {topic:"Epidemiology & Cohort / Analytical Study",repeats:5,priority:"High",years:["Aug 2015","Feb 2020","Dec 2020","May 2022","Jan 2024"]},
+        {topic:"Nutritional Problems in Public Health / India",repeats:4,priority:"Medium",years:["Aug 2010","Feb 2016","Feb 2020","Dec 2020"]},
+        {topic:"ESI Act – Scope, Benefits, Administration",repeats:4,priority:"Medium",years:["Feb 2017","Feb 2022","Dec 2022","Jan 2024"]},
+        {topic:"Methods of Health Education",repeats:3,priority:"Medium",years:["Feb 2009","Aug 2018","Feb 2022"]},
+        {topic:"Excreta / Sewage Disposal Methods",repeats:3,priority:"Medium",years:["Aug 2012","Feb 2016","Aug 2016"]},
+        {topic:"Health Planning in India",repeats:2,priority:"Low",years:["Feb 2017","Aug 2019"]},
+        {topic:"Acute Diarrhoeal Disease & Management",repeats:2,priority:"Low",years:["Aug 2014","Dec 2020"]},
+        {topic:"Epidemiology of AIDS / STDs",repeats:2,priority:"Low",years:["Aug 2016","Feb 2022"]},
+        {topic:"Sewage Treatment Plant / Modern STP",repeats:2,priority:"Low",years:["Dec 2020","Oct 2025"]},
+        {topic:"National Rural Health Mission (NRHM)",repeats:1,priority:"Low",years:["Dec 2022"]},
+        {topic:"Experimental Epidemiology",repeats:1,priority:"Low",years:["Oct 2025"]},
+        {topic:"Cancer – Epidemiology & Prevention (NCD)",repeats:1,priority:"Low",years:["Jul 2025"]},
+      ],
+      5:[
+        {topic:"Low Birth Weight",repeats:7,priority:"High",years:["Feb 2009","Feb 2012","Aug 2015","Sep 2021","May 2022","May 2022","Jan 2024"]},
+        {topic:"Pasteurization of Milk",repeats:7,priority:"High",years:["Aug 2010","Aug 2013","Feb 2015","Feb 2019","Aug 2019","Dec 2020","Jul 2025"]},
+        {topic:"Oxidation Pond",repeats:5,priority:"High",years:["Feb 2009","Feb 2014","Aug 2016","Feb 2019","Jun 2023"]},
+        {topic:"Levels of Prevention",repeats:5,priority:"High",years:["Aug 2010","Feb 2020","Dec 2020","May 2022","Jul 2025"]},
+        {topic:"Hardness of Water",repeats:5,priority:"High",years:["Aug 2009","Aug 2012","Feb 2016","May 2022","Jul 2025"]},
+        {topic:"Obesity",repeats:5,priority:"High",years:["Aug 2010","Feb 2013","Feb 2014","Feb 2019","Jun 2024"]},
+        {topic:"Bhore Committee",repeats:5,priority:"High",years:["Aug 2009","Aug 2017","Feb 2020","Dec 2020","Jul 2025"]},
+        {topic:"WHO – Structure & Functions",repeats:5,priority:"High",years:["Feb 2013","Aug 2015","Aug 2018","May 2022","Jun 2023"]},
+        {topic:"Growth Chart",repeats:5,priority:"High",years:["Aug 2010","Aug 2014","Feb 2017","Aug 2018","May 2022"]},
+        {topic:"Positive Health",repeats:5,priority:"High",years:["Feb 2012","Feb 2013","Aug 2016","Feb 2019","Sep 2021"]},
+        {topic:"Vaccines / Types of Vaccines",repeats:4,priority:"Medium",years:["Aug 2010","Aug 2014","Dec 2020","Oct 2025"]},
+        {topic:"Lathyrism",repeats:4,priority:"Medium",years:["Feb 2013","Aug 2018","Feb 2022","Oct 2025"]},
+        {topic:"Functions of PHC",repeats:4,priority:"Medium",years:["Feb 2013","Feb 2014","May 2022","Jun 2023"]},
+        {topic:"Vitamin A Deficiency",repeats:4,priority:"Medium",years:["Aug 2010","Aug 2015","Dec 2022","Jul 2025"]},
+        {topic:"Immunization Schedule / National Schedule",repeats:3,priority:"Medium",years:["Aug 2016","May 2022","Jun 2023"]},
+        {topic:"Silicosis",repeats:3,priority:"Medium",years:["Aug 2015","Aug 2018","Dec 2022"]},
+        {topic:"Dengue – Types & Prevention / Control",repeats:3,priority:"Medium",years:["Aug 2015","Feb 2022","Jan 2024"]},
+        {topic:"Mudaliar Committee",repeats:3,priority:"Medium",years:["Aug 2014","Aug 2019","Jun 2024"]},
+        {topic:"Vision 2020",repeats:3,priority:"Medium",years:["Feb 2016","Feb 2022","Jul 2025"]},
+        {topic:"ORS / Oral Rehydration",repeats:3,priority:"Medium",years:["Feb 2010","Feb 2015","Jul 2025"]},
+        {topic:"Antenatal Care",repeats:2,priority:"Low",years:["Feb 2017","Dec 2022"]},
+        {topic:"Natural History of Disease",repeats:2,priority:"Low",years:["Aug 2019","Jun 2024"]},
+        {topic:"Infant Mortality Rate",repeats:2,priority:"Low",years:["Dec 2020","Oct 2025"]},
+        {topic:"Prevalence",repeats:2,priority:"Low",years:["Feb 2013","Jul 2025"]},
+      ],
+      2:[
+        {topic:"Herd Immunity",repeats:6,priority:"High",years:["Aug 2012","Feb 2019","Feb 2020","Dec 2020","Feb 2022","Dec 2022"]},
+        {topic:"Cold Chain",repeats:6,priority:"High",years:["Aug 2009","Aug 2010","Aug 2013","Aug 2019","Feb 2018","Dec 2022"]},
+        {topic:"Emerging / Re-emerging Diseases",repeats:6,priority:"High",years:["Aug 2009","Feb 2010","Aug 2013","Feb 2019","Feb 2020","Oct 2025"]},
+        {topic:"Zoonoses / Zoonosis",repeats:6,priority:"High",years:["Feb 2013","Aug 2018","Feb 2019","Feb 2020","Dec 2020","Jul 2025"]},
+        {topic:"Define Health",repeats:5,priority:"High",years:["Feb 2009","Aug 2009","Dec 2022","Jun 2023","Jan 2024"]},
+        {topic:"Koplik's Spots",repeats:5,priority:"High",years:["Aug 2010","Aug 2012","Feb 2018","Jun 2023","Jan 2024"]},
+        {topic:"Quarantine",repeats:5,priority:"High",years:["Aug 2009","Aug 2010","Aug 2013","Aug 2014","Dec 2020"]},
+        {topic:"Balanced Diet",repeats:5,priority:"High",years:["Aug 2010","Aug 2012","Aug 2018","May 2022","May 2022"]},
+        {topic:"Eligible Couple",repeats:5,priority:"High",years:["Feb 2010","Aug 2010","Aug 2013","Aug 2014","Feb 2018"]},
+        {topic:"Comfort Zone",repeats:5,priority:"High",years:["Feb 2009","Aug 2015","Feb 2017","May 2022","Jun 2024"]},
+        {topic:"Weaning",repeats:4,priority:"Medium",years:["Aug 2010","Feb 2012","Feb 2022","Jan 2024"]},
+        {topic:"Blocked Flea",repeats:4,priority:"Medium",years:["Aug 2009","Aug 2013","Feb 2019","Feb 2022"]},
+        {topic:"Secondary Attack Rate",repeats:4,priority:"Medium",years:["Feb 2010","Feb 2014","Aug 2015","Feb 2022"]},
+        {topic:"Sanitation Barrier",repeats:4,priority:"Medium",years:["Feb 2014","May 2022","May 2022","Jun 2024"]},
+        {topic:"Ergonomics",repeats:4,priority:"Medium",years:["Feb 2015","Feb 2017","May 2022","Jul 2025"]},
+        {topic:"Incubation Period",repeats:3,priority:"Medium",years:["Aug 2013","Feb 2018","Dec 2022"]},
+        {topic:"Sullivan's Index",repeats:3,priority:"Medium",years:["Aug 2010","Aug 2015","Jul 2025"]},
+        {topic:"Antiseptic",repeats:3,priority:"Medium",years:["Feb 2012","Feb 2013","Jun 2023"]},
+        {topic:"ORS / Oral Rehydration Salt",repeats:3,priority:"Medium",years:["Feb 2013","Feb 2018","May 2022"]},
+        {topic:"Mid Day Meal Scheme",repeats:3,priority:"Medium",years:["Feb 2009","Feb 2022","Jan 2024"]},
+        {topic:"Isolation",repeats:3,priority:"Medium",years:["Feb 2016","Aug 2016","Feb 2022"]},
+        {topic:"Census",repeats:3,priority:"Medium",years:["Aug 2013","Feb 2019","Jun 2024"]},
+        {topic:"Anganwadi Worker",repeats:3,priority:"Medium",years:["Aug 2009","Feb 2016","Jan 2024"]},
+        {topic:"BMI",repeats:2,priority:"Low",years:["Feb 2017","Jul 2025"]},
+        {topic:"ASHA",repeats:2,priority:"Low",years:["Aug 2013","Oct 2025"]},
+        {topic:"BCG Vaccine",repeats:2,priority:"Low",years:["Feb 2013","Dec 2022"]},
+        {topic:"Life Expectancy",repeats:2,priority:"Low",years:["Feb 2017","Jun 2024"]},
+        {topic:"Byssinosis",repeats:2,priority:"Low",years:["Aug 2018","Jul 2025"]},
+      ]
+    }
+  },
+  p4: {
+    name:"Organon & Philosophy",
+    data: {
+      15:[
+        {topic:"Psora – Evolution / Concept / Characteristics / Treatment",repeats:8,priority:"High",years:["Dec-20","Sep-21","Feb-22","May-22","Jun-23","Jan-24","Feb-16","Aug-16"]},
+        {topic:"Simple Substance – Qualities & Nature (Kent)",repeats:6,priority:"High",years:["Feb-09","Feb-10","Feb-15","Dec-20","Sep-21","Jan-24"]},
+        {topic:"Scope of Homoeopathy",repeats:4,priority:"High",years:["Aug-13","Aug-14","Feb-20","Aug-18"]},
+        {topic:"Remedy Reaction / Prognosis after Medicine",repeats:4,priority:"High",years:["Aug-15","Aug-17","Feb-13","Aug-14"]},
+        {topic:"Prophylaxis in Homoeopathy",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Feb-20"]},
+        {topic:"Kent's 12 Observations & Follow-up Treatment",repeats:4,priority:"High",years:["Feb-09","May-22","Aug-12","Feb-17"]},
+        {topic:"Mental Disease – Types & Treatment",repeats:4,priority:"High",years:["Dec-20","Aug-16","Dec-20","Sep-21"]},
+        {topic:"One-Sided Disease – Types & Management",repeats:4,priority:"High",years:["Feb-22","Feb-18","Aug-16","Aug-15"]},
+        {topic:"Second Prescription – Types",repeats:4,priority:"High",years:["Feb-15","Feb-17","Oct-22","Dec-22"]},
+        {topic:"Case Taking Method",repeats:3,priority:"High",years:["Jun-23","May-22","Aug-17"]},
+        {topic:"Chronic Disease – Theory / Evolution",repeats:3,priority:"High",years:["Dec-20","Sep-21","Feb-19"]},
+        {topic:"Homoeopathic Aggravation – Concept & Reduction",repeats:3,priority:"High",years:["May-22","Aug-17","Sep-21"]},
+        {topic:"Intermittent Disease – Types & Treatment",repeats:3,priority:"High",years:["Jan-24","Feb-16","Aug-19"]},
+        {topic:"Logic of Homoeopathy",repeats:3,priority:"High",years:["Dec-22","Sep-21","Oct-22"]},
+        {topic:"Sycosis – Salient Features / Manifestations",repeats:3,priority:"High",years:["Feb-09","Aug-09","Aug-13"]},
+        {topic:"Selection of Potency & Repetition of Dose",repeats:2,priority:"Medium",years:["Feb-17","Feb-13"]},
+        {topic:"Susceptibility",repeats:2,priority:"Medium",years:["Feb-10","Aug-18"]},
+        {topic:"Vital Force Theory",repeats:2,priority:"Medium",years:["Dec-20","Dec-20"]},
+        {topic:"Modus Operandi of Homoeopathic Cure",repeats:2,priority:"Medium",years:["Jan-24","Aug-10"]},
+        {topic:"Constitution, Temperament & Diathesis",repeats:2,priority:"Medium",years:["Feb-20","Feb-10"]},
+        {topic:"Art of Case Taking",repeats:2,priority:"Medium",years:["Aug-17","Feb-20"]},
+        {topic:"Physician – Qualities & Knowledge",repeats:2,priority:"Medium",years:["Feb-22","Sep-21"]},
+        {topic:"Suppression of External Lesions & Chronic Internal Maladies",repeats:2,priority:"Medium",years:["Aug-18","Aug-16"]},
+        {topic:"Hahnemann's Contributions to Medicine",repeats:1,priority:"Low",years:["Feb-19"]},
+        {topic:"Doctrine of Signature",repeats:1,priority:"Low",years:["Feb-19"]},
+        {topic:"Palliation – Concept, Types, Consequences",repeats:2,priority:"Medium",years:["Aug-19","Feb-09"]},
+      ],
+      5:[
+        {topic:"Sycotic Miasm – Characteristics / Mental / Skin",repeats:7,priority:"High",years:["Feb-09","Feb-10","Aug-15","Feb-22","Aug-22","Feb-16","Aug-22"]},
+        {topic:"Logic / Inductive Logic",repeats:7,priority:"High",years:["Feb-09","Aug-21","May-22","Aug-16","Feb-17","Jun-23","Oct-22"]},
+        {topic:"Suppression",repeats:6,priority:"High",years:["Dec-22","May-22","Jan-24","Feb-18","Aug-19","Oct-22"]},
+        {topic:"Psora – Deficiency / Latent / Occidental",repeats:6,priority:"High",years:["Feb-16","Aug-16","Jun-23","Sep-21","Aug-22","Oct-22"]},
+        {topic:"Tubercular Miasm – Characteristics",repeats:6,priority:"High",years:["Feb-09","Aug-09","Dec-20","Sep-21","May-22","Jun-23"]},
+        {topic:"Temperament – Types",repeats:6,priority:"High",years:["Feb-09","Aug-09","Feb-12","Aug-12","Feb-16","Dec-22"]},
+        {topic:"Susceptibility / Nature of Susceptibility",repeats:6,priority:"High",years:["Feb-10","Feb-13","Feb-18","Aug-19","May-22","Aug-21"]},
+        {topic:"Remedy Reaction",repeats:5,priority:"High",years:["Dec-20","Sep-21","Aug-19","Feb-22","Oct-22"]},
+        {topic:"Anamnesis – Importance",repeats:5,priority:"High",years:["Feb-13","Aug-13","Feb-14","Aug-15","Sep-21"]},
+        {topic:"The Sick",repeats:5,priority:"High",years:["Sep-21","Dec-20","Aug-15","Feb-20","Oct-22"]},
+        {topic:"Record Keeping",repeats:5,priority:"High",years:["Dec-20","Aug-12","Feb-15","Feb-20","Oct-22"]},
+        {topic:"Deflected Current / H.A. Roberts",repeats:5,priority:"High",years:["Feb-09","Aug-10","Aug-12","Dec-20","Jun-23"]},
+        {topic:"Selection of Potency",repeats:5,priority:"High",years:["Feb-22","May-22","Jun-23","Feb-16","Aug-22"]},
+        {topic:"Idiosyncrasy",repeats:5,priority:"High",years:["Feb-09","Aug-09","Feb-13","Aug-16","Jun-23"]},
+        {topic:"Homoeopathic Aggravation",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-16","Aug-17","Dec-20"]},
+        {topic:"Alternating Disease / Medicine",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-16","Dec-22","Jun-23"]},
+        {topic:"Management of Epidemic Disease",repeats:5,priority:"High",years:["Feb-22","May-22","Dec-20","Feb-18","Aug-19"]},
+        {topic:"Posology / Types of Doses",repeats:5,priority:"High",years:["Feb-09","Dec-22","Feb-17","Feb-20","Jan-24"]},
+        {topic:"Diet & Regimen",repeats:5,priority:"High",years:["Aug-16","Feb-18","Aug-18","Aug-19","Jan-24"]},
+        {topic:"LM / 50 Millesimal Potency",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-18","Aug-19","Jan-24"]},
+        {topic:"Animal Magnetism / Mesmerism",repeats:4,priority:"High",years:["Dec-20","Aug-10","Aug-11","Aug-16"]},
+        {topic:"Therapeutic Nihilism",repeats:4,priority:"High",years:["Feb-10","Aug-12","Aug-14","May-22"]},
+        {topic:"Genus Epidemicus",repeats:4,priority:"High",years:["Aug-17","Jun-23","Feb-15","Feb-22"]},
+        {topic:"Antipathy / Merits of Antipathy",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Feb-20"]},
+        {topic:"Homoeopathic Prophylaxis",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Aug-17"]},
+        {topic:"Second Prescription",repeats:4,priority:"High",years:["Dec-20","Sep-21","May-22","Dec-22"]},
+        {topic:"Individualization",repeats:4,priority:"High",years:["Feb-18","Aug-19","Jun-23","Feb-22"]},
+        {topic:"Mongrel Sect",repeats:3,priority:"Medium",years:["Feb-09","Aug-16","Feb-20"]},
+        {topic:"Direction of Cure / Hering's Law",repeats:3,priority:"Medium",years:["Aug-10","Feb-13","Aug-13"]},
+        {topic:"Drug Proving",repeats:3,priority:"Medium",years:["Aug-09","Feb-17","Aug-19"]},
+      ],
+      2:[
+        {topic:"Palliation",repeats:6,priority:"High",years:["Feb-09","Aug-09","Feb-12","Aug-12","Feb-22","Dec-20"]},
+        {topic:"Apsoric / Apsoric Remedy",repeats:6,priority:"High",years:["Feb-09","Feb-15","Aug-21","Feb-22","Jan-24","Oct-22"]},
+        {topic:"Cure",repeats:5,priority:"High",years:["Feb-10","Aug-09","Feb-09","Dec-20","Aug-13"]},
+        {topic:"Totality of Symptoms",repeats:5,priority:"High",years:["Dec-20","Feb-15","Aug-16","Dec-20","Feb-22"]},
+        {topic:"Metastasis",repeats:5,priority:"High",years:["Feb-10","Jun-23","Jan-24","Dec-20","Aug-19"]},
+        {topic:"Complement / Complementary Remedy",repeats:5,priority:"High",years:["May-22","Jun-23","Jan-24","Aug-19","Sep-21"]},
+        {topic:"Law of Growth / Direction of Growth",repeats:5,priority:"High",years:["Aug-10","Feb-10","May-22","Jun-23","Aug-18"]},
+        {topic:"Suppression",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-09","Oct-22"]},
+        {topic:"Temperament",repeats:5,priority:"High",years:["Aug-09","Feb-10","Dec-22","May-22","Oct-22"]},
+        {topic:"Secondary Action",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-18","Jan-24"]},
+        {topic:"Posology",repeats:5,priority:"High",years:["Feb-09","Dec-22","Oct-22","Feb-15","Jan-24"]},
+        {topic:"Characteristic Symptom",repeats:5,priority:"High",years:["Dec-20","Dec-22","Jun-23","Aug-12","Feb-22"]},
+        {topic:"Isopathy",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-10","Aug-12"]},
+        {topic:"Indisposition",repeats:5,priority:"High",years:["Aug-09","Aug-10","Aug-11","Jan-24","Feb-17"]},
+        {topic:"Trinity of Life",repeats:5,priority:"High",years:["Feb-10","Aug-12","Feb-13","Aug-18","Dec-20"]},
+        {topic:"Constitution",repeats:4,priority:"High",years:["Dec-20","Feb-22","May-22","Oct-22"]},
+        {topic:"Primary Action",repeats:4,priority:"High",years:["Feb-22","May-22","Oct-22","Aug-16"]},
+        {topic:"Idiosyncrasy",repeats:4,priority:"High",years:["Feb-09","Aug-09","Feb-22","Dec-20"]},
+        {topic:"Keynote Symptom",repeats:4,priority:"High",years:["Feb-09","Aug-12","Feb-14","Aug-15"]},
+        {topic:"Immunity / True Immunity",repeats:4,priority:"High",years:["Aug-12","Feb-13","Feb-15","Sep-21"]},
+        {topic:"Hering's Law of Cure",repeats:4,priority:"High",years:["Aug-12","Feb-13","Aug-17","May-22"]},
+        {topic:"Anamnesis",repeats:4,priority:"High",years:["Feb-20","Aug-17","Feb-19","Jan-24"]},
+        {topic:"Inner Man",repeats:4,priority:"High",years:["Sep-21","Dec-20","Feb-16","Jun-23"]},
+        {topic:"Acute Disease / Acute Miasm",repeats:4,priority:"High",years:["Feb-22","Aug-11","Aug-13","Dec-20"]},
+        {topic:"Rational Medicine",repeats:4,priority:"High",years:["Feb-16","Feb-17","Jun-23","May-22"]},
+        {topic:"Vis Medicatrix Naturae",repeats:3,priority:"Medium",years:["Sep-21","Dec-20","Feb-10"]},
+        {topic:"Miasm",repeats:3,priority:"Medium",years:["Feb-09","Aug-09","Aug-15"]},
+        {topic:"Vital Principle",repeats:3,priority:"Medium",years:["Sep-21","Aug-09","Aug-15"]},
+        {topic:"Genus Epidemicus",repeats:3,priority:"Medium",years:["Dec-20","Feb-15","Jun-23"]},
+        {topic:"Alternating Disease",repeats:3,priority:"Medium",years:["Feb-15","Feb-17","Aug-19"]},
+        {topic:"St. Anthony's Fire",repeats:3,priority:"Medium",years:["Dec-22","Jan-24","Aug-16"]},
+        {topic:"Occidental Psora",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","Oct-22"]},
+      ]
+    }
+  }
+};
+
+// ══════════════════════════ STATE ══════════════════════════
+const state = {
+  p1:{mark:15,freq:'All',search:''},
+  p2:{mark:15,freq:'All',search:''},
+  p3:{mark:15,freq:'All',search:''},
+  p4:{mark:15,freq:'All',search:''}
+};
+
+// ══════════════════════════ INIT ══════════════════════════
+function init(){
+  ['p1','p2','p3','p4'].forEach(pid => {
+    const allItems = Object.values(PAGES[pid].data).flat();
+    const total = allItems.length;
+    const appear = allItems.reduce((s,i)=>s+i.repeats,0);
+    const high = Math.max(...allItems.map(i=>i.repeats));
+
+    const el = (id) => document.getElementById(id);
+    if(el(pid+'-topics')) el(pid+'-topics').textContent = total;
+    if(el(pid+'-appear')) el(pid+'-appear').textContent = appear;
+    if(el(pid+'-high')) el(pid+'-high').textContent = high;
+
+    [15,5,2].forEach(m => {
+      const cnt = PAGES[pid].data[m] ? PAGES[pid].data[m].length + ' topics' : '—';
+      const cel = el(pid+'-c'+m);
+      if(cel) cel.textContent = cnt;
+    });
+
+    renderPage(pid);
+  });
+}
+
+// ══════════════════════════ NAV ══════════════════════════
+function showPage(n){
+  document.querySelectorAll('.page').forEach((p,i) => {
+    p.classList.toggle('active', i+1===n);
+  });
+  document.querySelectorAll('.tab-pill').forEach((t,i) => {
+    t.classList.toggle('active', i+1===n);
+  });
+}
+
+// ══════════════════════════ CONTROLS ══════════════════════════
+function setMark(pid, mark, btn){
+  state[pid].mark = mark;
+  state[pid].freq = 'All';
+  const page = document.getElementById('page'+pid.slice(-1));
+  page.querySelectorAll('.mark-btn').forEach(b => b.classList.remove('active-mk'));
+  btn.classList.add('active-mk');
+  page.querySelectorAll('.fbtn').forEach((b,i) => b.classList.toggle('active-f', i===0));
+  renderPage(pid);
+}
+
+function setFreq(pid, freq, btn){
+  state[pid].freq = freq;
+  const page = document.getElementById('page'+pid.slice(-1));
+  page.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active-f'));
+  btn.classList.add('active-f');
+  renderPage(pid);
+}
+
+function matchFreq(repeats, freq){
+  if(freq==='All') return true;
+  if(freq==='6+') return repeats>=6;
+  if(freq==='4-5') return repeats>=4&&repeats<=5;
+  if(freq==='3') return repeats===3;
+  if(freq==='1-2') return repeats<=2;
+  return true;
+}
+
+// ══════════════════════════ RENDER ══════════════════════════
+function renderPage(pid){
+  const s = state[pid];
+  const search = document.getElementById(pid+'-search').value.toLowerCase();
+  s.search = search;
+  const items = (PAGES[pid].data[s.mark]||[]).filter(item =>
+    item.topic.toLowerCase().includes(search) && matchFreq(item.repeats, s.freq)
+  );
+
+  const total = items.reduce((sum,i)=>sum+i.repeats,0);
+  document.getElementById(pid+'-res').innerHTML =
+    `Showing <strong>${items.length}</strong> topics · <strong>${total}</strong> appearances`;
+
+  const list = document.getElementById(pid+'-cards');
+  if(!items.length){
+    list.innerHTML = `<div class="empty-state"><div class="ei">🔍</div><p>No topics match. Try different keywords.</p></div>`;
+    return;
+  }
+
+  list.innerHTML = '';
+  items.forEach((item,i) => {
+    list.appendChild(buildCard(item, i, pid));
+  });
+}
+
+function buildCard(item, index, pid){
+  const div = document.createElement('div');
+  div.className = 'qcard';
+  div.style.animationDelay = (index*0.03)+'s';
+
+  const aC = {High:'acc-high',Medium:'acc-medium',Low:'acc-low'}[item.priority];
+  const bC = {High:'b-high',Medium:'b-medium',Low:'b-low'}[item.priority];
+  const insight = item.priority==='High'?'Must prepare!':item.priority==='Medium'?'Important topic.':'Review once.';
+
+  const previewY = item.years.slice(0,4).map(y=>`<span class="ypill">${y}</span>`).join('');
+  const moreH = item.years.length>4?`<span class="ymore">+${item.years.length-4} more</span>`:'';
+  const allY = item.years.map(y=>`<span class="ypill-exp">${y}</span>`).join('');
+
+  div.innerHTML = `
+    <div class="qcard-accent ${aC}"></div>
+    <div class="qcard-body">
+      <div class="qcard-top">
+        <div>
+          <div class="badges">
+            <span class="badge ${bC}"><span class="bdot"></span>${item.priority}</span>
+            <span class="badge b-rep">
+              <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              ${item.repeats}× repeated
+            </span>
+          </div>
+          <p class="qcard-topic">${item.topic}</p>
+        </div>
+        <div class="exp-btn">
+          <svg width="13" height="13" fill="none" stroke="#FB923C" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="years-preview">${previewY}${moreH}</div>
+      <div class="exp-section">
+        <div class="exp-label">All Appeared Years</div>
+        <div class="years-all">${allY}</div>
+        <div class="insight">Appeared in <strong>${item.repeats} exam papers</strong> — ${insight}</div>
+      </div>
+    </div>`;
+
+  div.addEventListener('click', () => {
+    const isOpen = div.classList.contains('open');
+    div.classList.toggle('open', !isOpen);
+    div.querySelector('.years-preview').style.display = isOpen ? 'flex' : 'none';
+  });
+
+  return div;
+}
+
+init();
+</script>
+</body>
+</html>
